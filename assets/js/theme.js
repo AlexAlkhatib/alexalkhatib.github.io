@@ -42,6 +42,25 @@
     }
   }
 
+  /**
+  * The Spotify embed follows the page theme: Spotify serves its dark player when
+  * the embed URL carries theme=0, and its light player otherwise.
+  */
+  function syncEmbeds(theme) {
+    var embeds = document.querySelectorAll('.footer__embed[data-embed-src]');
+
+    for (var i = 0; i < embeds.length; i += 1) {
+      var embed = embeds[i];
+      var base = embed.getAttribute('data-embed-src');
+      var src = theme === 'dark' ? base + '&theme=0' : base;
+
+      // Only rewrite when the theme changed, so playback is not restarted needlessly.
+      if (embed.getAttribute('src') !== src) {
+        embed.setAttribute('src', src);
+      }
+    }
+  }
+
   function applyTheme(theme, persist) {
     root.setAttribute('data-theme', theme);
 
@@ -54,11 +73,14 @@
     }
 
     syncToggle(theme);
+    syncEmbeds(theme);
   }
 
   applyTheme(storedTheme() || (media.matches ? 'dark' : 'light'), false);
 
   document.addEventListener('DOMContentLoaded', function () {
+    syncEmbeds(root.getAttribute('data-theme'));
+
     var button = document.getElementById('theme-toggle');
     if (!button) return;
 
