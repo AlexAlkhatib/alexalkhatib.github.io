@@ -1200,6 +1200,14 @@ section,
   margin-bottom: 0;
 }
 
+/* The round icon is the clickable link; the text next to it is not a link. */
+.contact .info-item .info-icon {
+  display: flex;
+  flex-shrink: 0;
+  margin-right: 15px;
+  border-radius: 50px;
+}
+
 .contact .info-item i {
   font-size: 20px;
   color: var(--accent-color);
@@ -1211,7 +1219,6 @@ section,
   align-items: center;
   border-radius: 50px;
   transition: all 0.3s ease-in-out;
-  margin-right: 15px;
 }
 
 .contact .info-item h3 {
@@ -1230,6 +1237,11 @@ section,
 .contact .info-item:hover i {
   background: var(--accent-color);
   color: var(--accent-contrast);
+}
+
+.contact .info-item .info-icon:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
 }
 
 /*--------------------------------------------------------------
