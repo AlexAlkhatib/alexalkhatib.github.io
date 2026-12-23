@@ -163,6 +163,31 @@
   });
 
   /**
+   * Portfolio - Project buttons (GitHub and live app)
+   * A button is active when its href is filled. Without href it stays visible
+   * as a disabled button: pointer cursor, dimmed, and no click action.
+   */
+  document.querySelectorAll('.portfolio .project-link').forEach(function (link) {
+    const href = (link.getAttribute('href') || '').trim();
+    const isActive = href !== '' && href !== '#';
+
+    if (isActive) {
+      link.classList.remove('is-disabled');
+      link.removeAttribute('aria-disabled');
+      link.removeAttribute('tabindex');
+      return;
+    }
+
+    link.classList.add('is-disabled');
+    link.setAttribute('aria-disabled', 'true');
+    link.setAttribute('tabindex', '-1');
+
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+    });
+  });
+
+  /**
    * Correct the scroll position when the page is opened with a #hash
    */
   window.addEventListener('load', function () {

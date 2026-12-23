@@ -987,11 +987,23 @@ section,
   z-index: 3;
   transition: all ease-in-out 0.3s;
   background: rgba(0, 0, 0, 0.6);
-  padding: 15px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.portfolio .portfolio-content .portfolio-info::-webkit-scrollbar {
+  display: none;
 }
 
 .portfolio .portfolio-content .portfolio-info h4 {
+  flex-shrink: 0;
+  max-width: 100%;
   font-size: 14px;
+  line-height: 1.3;
   padding: 5px 10px;
   font-weight: 400;
   color: var(--accent-contrast);
@@ -1000,22 +1012,74 @@ section,
 }
 
 .portfolio .portfolio-content .portfolio-info p {
-  position: absolute;
-  bottom: 10px;
+  width: 100%;
+  margin: 0;
   text-align: center;
-  display: inline-block;
-  left: 0;
-  right: 0;
-  font-size: 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 1.45;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.85);
 }
 
-.portfolio .portfolio-content:hover .portfolio-info {
+.portfolio .portfolio-content .portfolio-info .portfolio-links {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  align-self: center;
+  margin: auto 0;
+  padding: 6px 0;
+}
+
+.portfolio .portfolio-content .portfolio-info .portfolio-links .project-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  font-size: 28px;
+  line-height: 1;
+  /* Fixed colors: the buttons look the same in light and dark mode */
+  color: #ffffff;
+  cursor: pointer;
+  transition: color 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.portfolio .portfolio-content .portfolio-info .portfolio-links .project-link:hover,
+.portfolio .portfolio-content .portfolio-info .portfolio-links .project-link:focus-visible {
+  color: #149ddd;
+  transform: scale(1.15);
+}
+
+.portfolio .portfolio-content .portfolio-info .portfolio-links .project-link:focus-visible {
+  outline: 2px solid #149ddd;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Disabled button: no href, reduced opacity, pointer cursor kept, no click action */
+.portfolio .portfolio-content .portfolio-info .portfolio-links .project-link.is-disabled {
+  opacity: 0.4;
+}
+
+.portfolio .portfolio-content .portfolio-info .portfolio-links .project-link.is-disabled:hover,
+.portfolio .portfolio-content .portfolio-info .portfolio-links .project-link.is-disabled:focus-visible {
+  color: #ffffff;
+  transform: none;
+}
+
+.portfolio .portfolio-content:hover .portfolio-info,
+.portfolio .portfolio-content:focus-within .portfolio-info {
   opacity: 1;
 }
 
-.portfolio .portfolio-content:hover img {
+.portfolio .portfolio-content:hover img,
+.portfolio .portfolio-content:focus-within img {
   transform: scale(1.1);
 }
 
