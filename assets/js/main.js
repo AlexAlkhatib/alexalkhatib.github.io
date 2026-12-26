@@ -206,6 +206,41 @@
   });
 
   /**
+   * Skills cards - touch feedback
+   * Touch screens have no hover. On touch, a tap toggles the .is-active
+   * class to show the same highlight as hover; a tap outside clears it.
+   */
+  const skillCards = document.querySelectorAll('#skills .skill-card');
+
+  if (skillCards.length) {
+    const touchQuery = window.matchMedia('(hover: none), (pointer: coarse)');
+
+    function clearSkillCards(except) {
+      skillCards.forEach(function (card) {
+        if (card !== except) {
+          card.classList.remove('is-active');
+        }
+      });
+    }
+
+    skillCards.forEach(function (card) {
+      card.addEventListener('click', function () {
+        if (!touchQuery.matches) return;
+
+        const wasActive = card.classList.contains('is-active');
+        clearSkillCards(card);
+        card.classList.toggle('is-active', !wasActive);
+      });
+    });
+
+    document.addEventListener('pointerdown', function (event) {
+      if (!touchQuery.matches) return;
+      if (event.target.closest('#skills .skill-card')) return;
+      clearSkillCards();
+    });
+  }
+
+  /**
    * Nav menu scrollspy
    */
   const navmenuLinks = document.querySelectorAll('.navmenu a');

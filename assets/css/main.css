@@ -631,6 +631,7 @@ section,
     transform 0.3s ease,
     box-shadow 0.3s ease,
     border-color 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
 #skills .skill-card-header {
@@ -704,6 +705,25 @@ section,
     background: #d9f0fc;
     color: var(--skills-blue-dark);
   }
+}
+
+/* Touch screens have no hover: main.js toggles .is-active on tap
+   so the cards give the same visual feedback on smartphones. */
+#skills .skill-card.is-active {
+  transform: translateY(-7px);
+  border-color: var(--skills-blue);
+  box-shadow: 0 14px 35px rgba(20, 157, 221, 0.16);
+}
+
+#skills .skill-card.is-active .skill-icon {
+  background: var(--skills-blue);
+  color: var(--accent-contrast);
+  transform: scale(1.06);
+}
+
+#skills .skill-card.is-active .skill-tags span {
+  background: #d9f0fc;
+  color: var(--skills-blue-dark);
 }
 
 #skills .skill-card:focus-within {
@@ -1336,7 +1356,8 @@ section,
   background: var(--surface-color);
 }
 
-[data-theme="dark"] #skills .skill-card:hover .skill-tags span {
+[data-theme="dark"] #skills .skill-card:hover .skill-tags span,
+[data-theme="dark"] #skills .skill-card.is-active .skill-tags span {
   background: rgba(46, 180, 232, 0.22);
   color: #d6f1fd;
 }
@@ -1494,6 +1515,7 @@ section,
   }
 
   #skills .skill-card:hover,
+  #skills .skill-card.is-active,
   .certifications .certification-item:hover,
   .hobby-item img:hover,
   #resume .resume-card:hover {
